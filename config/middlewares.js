@@ -7,8 +7,8 @@ module.exports = ({ env }) => [
     config: {
       enabled: true,
       origin: [
-        env("PUBLIC_URL", `http://${env("EC2_PUBLIC_IP")}`),
-        env("FRONTEND_URL", "*"),
+        "http://localhost:1337",
+        env("FRONTEND_URL", "http://localhost:3000"),
       ],
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       headers: ["*"],

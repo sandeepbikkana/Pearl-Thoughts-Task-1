@@ -1,15 +1,12 @@
-// require("dotenv").config();
+require("dotenv").config();
 
 module.exports = ({ env }) => ({
-  host: env("HOST", "0.0.0.0"),
+  host: "127.0.0.1",
   port: env.int("PORT", 1337),
 
-  /**
-   * PUBLIC_URL must be set when running behind EC2 or load balancer
-   */
-  url: env("PUBLIC_URL", "http://52.66.238.201"),  // IMPORTANT: null instead of localhost
+  url: env("PUBLIC_URL", "http://localhost:1337"),
 
-  proxy: true, // required when behind reverse proxy or EC2 + ALB
+  proxy: false, // NO reverse proxy in local dev
 
   app: {
     keys: env.array("APP_KEYS"),
